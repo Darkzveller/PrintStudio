@@ -1,6 +1,6 @@
-# PrintStudio — v0.2.0
+# PrintStudio — v0.3.0
 
-Application de bureau Python Windows 10/11, compatible en principe avec Epson ET-3956 via le pilote Windows et NAPS2. Ce projet conserve le Makefile, `src/main.py`, `requirements.txt` et `.requirements.txt` de la v0.1. Aucun fichier utilisateur n'est inclus.
+Application de bureau Python Windows 10/11, compatible en principe avec Epson ET-3956 via le pilote Windows et NAPS2. Ce projet intègre le Makefile Windows, `src/main.py`, `requirements.txt`, `.requirements.txt` et le script Inno Setup. Aucun fichier utilisateur n'est inclus.
 
 ## Démarrage
 
@@ -14,6 +14,10 @@ make test
 ```
 
 `make demo` ne communique avec aucun matériel. Les pilotes Epson et NAPS2 restent des dépendances externes, pas des paquets pip. Les paramètres locaux sont dans `%APPDATA%/PrintStudio/settings.json` (démonstration séparée).
+
+## Compilation Windows
+
+Installer Inno Setup si un installateur est souhaité, puis utiliser `make build-single PY=3.11` pour le fichier portable, `make installer PY=3.11` pour le setup, ou `make release PY=3.11` pour les deux. PyInstaller est installé automatiquement par le Makefile. Voir [README_BUILD.md](README_BUILD.md) pour les chemins, prérequis, licences et limites.
 
 ## Impression : nouveautés
 

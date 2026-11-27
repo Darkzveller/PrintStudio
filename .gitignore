@@ -4,3 +4,10 @@ __pycache__/
 *.pyc
 .make-python-version
 requirements.lock.txt
+
+# Fichiers de distribution generes localement
+/build/
+/dist/
+/release/
+/PrintStudio.spec
+/PrintStudio_Portable.spec
