@@ -53,10 +53,18 @@ class Scanner:
                     for y in range(170,420,25): p.draw_line((45,y),(535,y),color=(.5,.6,.7),width=.8)
                 doc.save(str(output))
             return
-        args = ['-o',output,'--noprofile','--driver',opts['driver'],'--device',opts['device'],'--source',opts['source'],'--dpi',opts['dpi'],'--pagesize',opts['paper'],'--bitdepth',opts['color'],'--disableocr','-n','1']
+        args = ['-o',output,*(['--profile',opts['profile']] if opts.get('profile') else ['--noprofile']),'--driver',opts['driver'],'--device',opts['device'],'--source',opts['source'],'--dpi',opts['dpi'],'--pagesize',opts['paper'],'--bitdepth',opts['color'],'--disableocr','-n','1']
+        if opts.get('rotate'): args += ['--rotate',opts['rotate']]
         if opts['deskew']: args += ['--deskew']
         self.command(args)
         if not Path(output).is_file(): raise RuntimeError('Aucun PDF reçu du scanner.')
+
+    def convert_pdf(self, input_path, output_path, lang=None, standard='default'):
+        if self.demo: raise RuntimeError('Conversion NAPS2 indisponible en démonstration.')
+        args=['-i',input_path,'-o',output_path,'-n','0','--pdfcompat',standard]
+        args += ['--ocrlang',lang] if lang else ['--disableocr']
+        self.command(args)
+        if not Path(output_path).is_file(): raise RuntimeError('Aucun PDF produit.')
 
     def ocr(self, input_path, output_path, lang):
         if self.demo: raise RuntimeError('OCR indisponible en démonstration : aucun moteur réel utilisé.')

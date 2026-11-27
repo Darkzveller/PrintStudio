@@ -2,5 +2,5 @@ py3*/
 .venv/
 __pycache__/
 *.pyc
-# .make-python-version
+.make-python-version
 requirements.lock.txt
